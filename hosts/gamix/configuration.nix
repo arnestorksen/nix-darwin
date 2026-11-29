@@ -112,7 +112,29 @@
   console.keyMap = "no";
 
   # Enable CUPS to print documents.
-  services.printing.enable = true;
+  services.printing = {
+    enable = true;
+    # Driverless PPD generated from the printer's own IPP attributes (URF),
+    # with defaults changed to A4 / plain paper / auto tray. The generic
+    # "everywhere" model doesn't work: this printer lacks PWG raster.
+    drivers = [
+      (pkgs.runCommand "canon-mg8200-ppd" { } ''
+        install -Dm644 ${./canon-mg8200.ppd} $out/share/cups/model/canon-mg8200.ppd
+      '')
+    ];
+  };
+
+  hardware.printers = {
+    ensurePrinters = [
+      {
+        name = "Canon_MG8200_series";
+        description = "Canon PIXMA MG8250";
+        deviceUri = "ipp://D4AE49000000.local/ipp/printer";
+        model = "canon-mg8200.ppd";
+      }
+    ];
+    ensureDefaultPrinter = "Canon_MG8200_series";
+  };
 
   # Printing/scanning for the Canon PIXMA MG8250: Canon never shipped a
   # cnijfilter driver for this model, and it's not in nixpkgs' cnijfilter2/

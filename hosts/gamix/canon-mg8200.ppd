@@ -1,0 +1,244 @@
+*PPD-Adobe: "4.3"
+*FormatVersion: "4.3"
+*FileVersion: "2.1.1"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PSVersion: "(3010.000) 0"
+*LanguageLevel: "3"
+*FileSystem: False
+*PCFileName: "drvless.ppd"
+*Manufacturer: "Canon"
+*ModelName: "Canon MG8200 series"
+*Product: "(Canon Printer)"
+*NickName: "Canon MG8200 series (driverless URF)"
+*ShortNickName: "Canon Printer"
+*DefaultOutputOrder: Reverse
+*ColorDevice: True
+*LandscapeOrientation: Minus90
+*cupsVersion: 2.4
+*cupsSNMPSupplies: False
+*cupsLanguages: "en"
+*APSupplies: "http://D4AE49000000.local."
+*cupsSingleFile: True
+*cupsFilter2: "image/urf image/urf 0 -"
+*cupsFilter2: "image/jpeg image/jpeg 0 -"
+*cupsManualCopies: True
+*cupsUrfSupported: "CP1,PQ4-5,RS600,SRGB24,W8,DM3,OB9,OFU0"
+*OpenUI *PageSize/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: A4
+*PageSize 101.6x180.62mm: "<</PageSize[288 511.993700787402]>>setpagedevice"
+*PageSize 101.6x180.62mm.Borderless: "<</PageSize[288 511.993700787402]>>setpagedevice"
+*PageSize 101.6x180.6mm.Borderless: "<</PageSize[288 511.937007874016]>>setpagedevice"
+*PageSize 105x148mm.Borderless: "<</PageSize[297.637795275591 419.527559055118]>>setpagedevice"
+*PageSize 127x178mm.Borderless: "<</PageSize[360 504.566929133858]>>setpagedevice"
+*PageSize 200x148mm: "<</PageSize[566.929133858268 419.527559055118]>>setpagedevice"
+*PageSize 3.5x5: "<</PageSize[252 360]>>setpagedevice"
+*PageSize 3.5x5.Borderless: "<</PageSize[252 360]>>setpagedevice"
+*PageSize 4x6: "<</PageSize[288 432]>>setpagedevice"
+*PageSize 4x6.Borderless: "<</PageSize[288 432]>>setpagedevice"
+*PageSize 4x8: "<</PageSize[288 576]>>setpagedevice"
+*PageSize 4x8.Borderless: "<</PageSize[288 576]>>setpagedevice"
+*PageSize 5x7: "<</PageSize[360 504]>>setpagedevice"
+*PageSize 5x7.Borderless: "<</PageSize[360 504]>>setpagedevice"
+*PageSize 8x10: "<</PageSize[576 720]>>setpagedevice"
+*PageSize 8x10.Borderless: "<</PageSize[576 720]>>setpagedevice"
+*PageSize 98x190mm.Borderless: "<</PageSize[277.795275590551 538.582677165354]>>setpagedevice"
+*PageSize A4: "<</PageSize[595.275590551181 841.889763779528]>>setpagedevice"
+*PageSize A4.Borderless: "<</PageSize[595.275590551181 841.889763779528]>>setpagedevice"
+*PageSize A5: "<</PageSize[419.527559055118 595.275590551181]>>setpagedevice"
+*PageSize A5.Borderless: "<</PageSize[419.527559055118 595.275590551181]>>setpagedevice"
+*PageSize A6: "<</PageSize[297.637795275591 419.527559055118]>>setpagedevice"
+*PageSize A6.Borderless: "<</PageSize[297.637795275591 419.527559055118]>>setpagedevice"
+*PageSize B5: "<</PageSize[515.905511811024 728.503937007874]>>setpagedevice"
+*PageSize B5.Borderless: "<</PageSize[515.905511811024 728.503937007874]>>setpagedevice"
+*PageSize DoublePostcardRotated.Borderless: "<</PageSize[419.527559055118 566.929133858268]>>setpagedevice"
+*PageSize Env10: "<</PageSize[296.985826771654 684]>>setpagedevice"
+*PageSize Env10.Borderless: "<</PageSize[296.985826771654 684]>>setpagedevice"
+*PageSize EnvDL: "<</PageSize[311.811023622047 623.622047244094]>>setpagedevice"
+*PageSize EnvDL.Borderless: "<</PageSize[311.811023622047 623.622047244094]>>setpagedevice"
+*PageSize EnvYou4: "<</PageSize[297.637795275591 666.141732283465]>>setpagedevice"
+*PageSize EnvYou4.Borderless: "<</PageSize[297.637795275591 666.141732283465]>>setpagedevice"
+*PageSize EnvYou6: "<</PageSize[277.795275590551 538.582677165354]>>setpagedevice"
+*PageSize Legal: "<</PageSize[612 1008]>>setpagedevice"
+*PageSize Legal.Borderless: "<</PageSize[612 1008]>>setpagedevice"
+*PageSize Letter: "<</PageSize[612 792]>>setpagedevice"
+*PageSize Letter.Borderless: "<</PageSize[612 792]>>setpagedevice"
+*PageSize Postcard: "<</PageSize[283.464566929134 419.527559055118]>>setpagedevice"
+*PageSize Postcard.Borderless: "<</PageSize[283.464566929134 419.527559055118]>>setpagedevice"
+*CloseUI: *PageSize
+*OpenUI *PageRegion/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: A4
+*PageRegion 101.6x180.62mm: "<</PageSize[288 511.993700787402]>>setpagedevice"
+*PageRegion 101.6x180.62mm.Borderless: "<</PageSize[288 511.993700787402]>>setpagedevice"
+*PageRegion 101.6x180.6mm.Borderless: "<</PageSize[288 511.937007874016]>>setpagedevice"
+*PageRegion 105x148mm.Borderless: "<</PageSize[297.637795275591 419.527559055118]>>setpagedevice"
+*PageRegion 127x178mm.Borderless: "<</PageSize[360 504.566929133858]>>setpagedevice"
+*PageRegion 200x148mm: "<</PageSize[566.929133858268 419.527559055118]>>setpagedevice"
+*PageRegion 3.5x5: "<</PageSize[252 360]>>setpagedevice"
+*PageRegion 3.5x5.Borderless: "<</PageSize[252 360]>>setpagedevice"
+*PageRegion 4x6: "<</PageSize[288 432]>>setpagedevice"
+*PageRegion 4x6.Borderless: "<</PageSize[288 432]>>setpagedevice"
+*PageRegion 4x8: "<</PageSize[288 576]>>setpagedevice"
+*PageRegion 4x8.Borderless: "<</PageSize[288 576]>>setpagedevice"
+*PageRegion 5x7: "<</PageSize[360 504]>>setpagedevice"
+*PageRegion 5x7.Borderless: "<</PageSize[360 504]>>setpagedevice"
+*PageRegion 8x10: "<</PageSize[576 720]>>setpagedevice"
+*PageRegion 8x10.Borderless: "<</PageSize[576 720]>>setpagedevice"
+*PageRegion 98x190mm.Borderless: "<</PageSize[277.795275590551 538.582677165354]>>setpagedevice"
+*PageRegion A4: "<</PageSize[595.275590551181 841.889763779528]>>setpagedevice"
+*PageRegion A4.Borderless: "<</PageSize[595.275590551181 841.889763779528]>>setpagedevice"
+*PageRegion A5: "<</PageSize[419.527559055118 595.275590551181]>>setpagedevice"
+*PageRegion A5.Borderless: "<</PageSize[419.527559055118 595.275590551181]>>setpagedevice"
+*PageRegion A6: "<</PageSize[297.637795275591 419.527559055118]>>setpagedevice"
+*PageRegion A6.Borderless: "<</PageSize[297.637795275591 419.527559055118]>>setpagedevice"
+*PageRegion B5: "<</PageSize[515.905511811024 728.503937007874]>>setpagedevice"
+*PageRegion B5.Borderless: "<</PageSize[515.905511811024 728.503937007874]>>setpagedevice"
+*PageRegion DoublePostcardRotated.Borderless: "<</PageSize[419.527559055118 566.929133858268]>>setpagedevice"
+*PageRegion Env10: "<</PageSize[296.985826771654 684]>>setpagedevice"
+*PageRegion Env10.Borderless: "<</PageSize[296.985826771654 684]>>setpagedevice"
+*PageRegion EnvDL: "<</PageSize[311.811023622047 623.622047244094]>>setpagedevice"
+*PageRegion EnvDL.Borderless: "<</PageSize[311.811023622047 623.622047244094]>>setpagedevice"
+*PageRegion EnvYou4: "<</PageSize[297.637795275591 666.141732283465]>>setpagedevice"
+*PageRegion EnvYou4.Borderless: "<</PageSize[297.637795275591 666.141732283465]>>setpagedevice"
+*PageRegion EnvYou6: "<</PageSize[277.795275590551 538.582677165354]>>setpagedevice"
+*PageRegion Legal: "<</PageSize[612 1008]>>setpagedevice"
+*PageRegion Legal.Borderless: "<</PageSize[612 1008]>>setpagedevice"
+*PageRegion Letter: "<</PageSize[612 792]>>setpagedevice"
+*PageRegion Letter.Borderless: "<</PageSize[612 792]>>setpagedevice"
+*PageRegion Postcard: "<</PageSize[283.464566929134 419.527559055118]>>setpagedevice"
+*PageRegion Postcard.Borderless: "<</PageSize[283.464566929134 419.527559055118]>>setpagedevice"
+*CloseUI: *PageRegion
+*DefaultImageableArea: A4
+*DefaultPaperDimension: A4
+*ImageableArea 101.6x180.62mm: "9.637795275591 14.173228346457 278.362204724409 497.820472440945"
+*PaperDimension 101.6x180.62mm: "288 511.993700787402"
+*ImageableArea 101.6x180.62mm.Borderless: "0 0 288 511.993700787402"
+*PaperDimension 101.6x180.62mm.Borderless: "288 511.993700787402"
+*ImageableArea 101.6x180.6mm.Borderless: "0 0 288 511.937007874016"
+*PaperDimension 101.6x180.6mm.Borderless: "288 511.937007874016"
+*ImageableArea 105x148mm.Borderless: "0 0 297.637795275591 419.527559055118"
+*PaperDimension 105x148mm.Borderless: "297.637795275591 419.527559055118"
+*ImageableArea 127x178mm.Borderless: "0 0 360 504.566929133858"
+*PaperDimension 127x178mm.Borderless: "360 504.566929133858"
+*ImageableArea 200x148mm: "9.637795275591 14.173228346457 557.291338582677 405.354330708661"
+*PaperDimension 200x148mm: "566.929133858268 419.527559055118"
+*ImageableArea 3.5x5: "9.637795275591 14.173228346457 242.362204724409 345.826771653543"
+*PaperDimension 3.5x5: "252 360"
+*ImageableArea 3.5x5.Borderless: "0 0 252 360"
+*PaperDimension 3.5x5.Borderless: "252 360"
+*ImageableArea 4x6: "9.637795275591 14.173228346457 278.362204724409 417.826771653543"
+*PaperDimension 4x6: "288 432"
+*ImageableArea 4x6.Borderless: "0 0 288 432"
+*PaperDimension 4x6.Borderless: "288 432"
+*ImageableArea 4x8: "9.637795275591 14.173228346457 278.362204724409 561.826771653543"
+*PaperDimension 4x8: "288 576"
+*ImageableArea 4x8.Borderless: "0 0 288 576"
+*PaperDimension 4x8.Borderless: "288 576"
+*ImageableArea 5x7: "9.637795275591 14.173228346457 350.362204724409 489.826771653543"
+*PaperDimension 5x7: "360 504"
+*ImageableArea 5x7.Borderless: "0 0 360 504"
+*PaperDimension 5x7.Borderless: "360 504"
+*ImageableArea 8x10: "9.637795275591 14.173228346457 566.362204724409 705.826771653543"
+*PaperDimension 8x10: "576 720"
+*ImageableArea 8x10.Borderless: "0 0 576 720"
+*PaperDimension 8x10.Borderless: "576 720"
+*ImageableArea 98x190mm.Borderless: "0 0 277.795275590551 538.582677165354"
+*PaperDimension 98x190mm.Borderless: "277.795275590551 538.582677165354"
+*ImageableArea A4: "9.637795275591 14.173228346457 585.637795275591 827.716535433071"
+*PaperDimension A4: "595.275590551181 841.889763779528"
+*ImageableArea A4.Borderless: "0 0 595.275590551181 841.889763779528"
+*PaperDimension A4.Borderless: "595.275590551181 841.889763779528"
+*ImageableArea A5: "9.637795275591 14.173228346457 409.889763779528 581.102362204724"
+*PaperDimension A5: "419.527559055118 595.275590551181"
+*ImageableArea A5.Borderless: "0 0 419.527559055118 595.275590551181"
+*PaperDimension A5.Borderless: "419.527559055118 595.275590551181"
+*ImageableArea A6: "14.456692913386 7.937007874016 283.181102362205 411.590551181102"
+*PaperDimension A6: "297.637795275591 419.527559055118"
+*ImageableArea A6.Borderless: "0 0 297.637795275591 419.527559055118"
+*PaperDimension A6.Borderless: "297.637795275591 419.527559055118"
+*ImageableArea B5: "9.637795275591 14.173228346457 506.267716535433 714.330708661417"
+*PaperDimension B5: "515.905511811024 728.503937007874"
+*ImageableArea B5.Borderless: "0 0 515.905511811024 728.503937007874"
+*PaperDimension B5.Borderless: "515.905511811024 728.503937007874"
+*ImageableArea DoublePostcardRotated.Borderless: "0 0 419.527559055118 566.929133858268"
+*PaperDimension DoublePostcardRotated.Borderless: "419.527559055118 566.929133858268"
+*ImageableArea Env10: "15.874015748031 106.015748031496 281.111811023622 661.322834645669"
+*PaperDimension Env10: "296.985826771654 684"
+*ImageableArea Env10.Borderless: "0 0 296.985826771654 684"
+*PaperDimension Env10.Borderless: "296.985826771654 684"
+*ImageableArea EnvDL: "15.874015748031 106.015748031496 295.937007874016 600.944881889764"
+*PaperDimension EnvDL: "311.811023622047 623.622047244094"
+*ImageableArea EnvDL.Borderless: "0 0 311.811023622047 623.622047244094"
+*PaperDimension EnvDL.Borderless: "311.811023622047 623.622047244094"
+*ImageableArea EnvYou4: "15.874015748031 106.015748031496 281.763779527559 643.464566929134"
+*PaperDimension EnvYou4: "297.637795275591 666.141732283465"
+*ImageableArea EnvYou4.Borderless: "0 0 297.637795275591 666.141732283465"
+*PaperDimension EnvYou4.Borderless: "297.637795275591 666.141732283465"
+*ImageableArea EnvYou6: "15.874015748031 106.015748031496 261.92125984252 515.905511811024"
+*PaperDimension EnvYou6: "277.795275590551 538.582677165354"
+*ImageableArea Legal: "18.141732283465 14.173228346457 593.858267716535 993.826771653543"
+*PaperDimension Legal: "612 1008"
+*ImageableArea Legal.Borderless: "0 0 612 1008"
+*PaperDimension Legal.Borderless: "612 1008"
+*ImageableArea Letter: "18.141732283465 14.173228346457 593.858267716535 777.826771653543"
+*PaperDimension Letter: "612 792"
+*ImageableArea Letter.Borderless: "0 0 612 792"
+*PaperDimension Letter.Borderless: "612 792"
+*ImageableArea Postcard: "9.637795275591 14.173228346457 273.826771653543 405.354330708661"
+*PaperDimension Postcard: "283.464566929134 419.527559055118"
+*ImageableArea Postcard.Borderless: "0 0 283.464566929134 419.527559055118"
+*PaperDimension Postcard.Borderless: "283.464566929134 419.527559055118"
+*OpenUI *InputSlot/Media Source: PickOne
+*OrderDependency: 10 AnySetup *InputSlot
+*DefaultInputSlot: Auto
+*InputSlot Main: "<</MediaPosition 1>>setpagedevice"
+*InputSlot Auto: "<</MediaPosition 0>>setpagedevice"
+*InputSlot Rear: "<</MediaPosition 18>>setpagedevice"
+*CloseUI: *InputSlot
+*OpenUI *MediaType/Media Type: PickOne
+*OrderDependency: 10 AnySetup *MediaType
+*DefaultMediaType: Stationery
+*MediaType Stationery: "<</MediaType(Stationery)>>setpagedevice"
+*MediaType Photographic: "<</MediaType(Photographic)>>setpagedevice"
+*MediaType CustomMediaTypePhotoPaperPlusGlossyIi: "<</MediaType(CustomMediaTypePhotoPaperPlusGlossyIi)>>setpagedevice"
+*MediaType CustomMediaTypePhotoPaperProPlatinum: "<</MediaType(CustomMediaTypePhotoPaperProPlatinum)>>setpagedevice"
+*MediaType CustomMediaTypeMattePhotoPaper: "<</MediaType(CustomMediaTypeMattePhotoPaper)>>setpagedevice"
+*MediaType CustomMediaTypeGlossyPhotoPaper: "<</MediaType(CustomMediaTypeGlossyPhotoPaper)>>setpagedevice"
+*MediaType CustomMediaTypeHighResolutionPaper: "<</MediaType(CustomMediaTypeHighResolutionPaper)>>setpagedevice"
+*MediaType CustomMediaTypeInkJetHagaki: "<</MediaType(CustomMediaTypeInkJetHagaki)>>setpagedevice"
+*MediaType CustomMediaTypeHagakiK: "<</MediaType(CustomMediaTypeHagakiK)>>setpagedevice"
+*MediaType CustomMediaTypeHagaki: "<</MediaType(CustomMediaTypeHagaki)>>setpagedevice"
+*MediaType Envelope: "<</MediaType(Envelope)>>setpagedevice"
+*MediaType CustomMediaTypeOtherPhotoPaper: "<</MediaType(CustomMediaTypeOtherPhotoPaper)>>setpagedevice"
+*MediaType CustomMediaTypePhotoPaperPlusSemiGloss: "<</MediaType(CustomMediaTypePhotoPaperPlusSemiGloss)>>setpagedevice"
+*CloseUI: *MediaType
+*% ColorModel from output-mode-supported
+*OpenUI *ColorModel/Color Mode: PickOne
+*OrderDependency: 10 AnySetup *ColorModel
+*ColorModel RGB/Color: ""
+*ColorModel Gray/Monochrome: ""
+*DefaultColorModel: RGB
+*CloseUI: *ColorModel
+*OpenUI *Duplex/2-Sided Printing: PickOne
+*OrderDependency: 10 AnySetup *Duplex
+*DefaultDuplex: None
+*Duplex None/Off: "<</Duplex false>>setpagedevice"
+*Duplex DuplexNoTumble/On (Portrait): "<</Duplex true/Tumble false>>setpagedevice"
+*Duplex DuplexTumble/On (Landscape): "<</Duplex true/Tumble true>>setpagedevice"
+*CloseUI: *Duplex
+*cupsBackSide: Rotated
+*OpenUI *OutputBin/Output Bin: PickOne
+*OrderDependency: 10 AnySetup *OutputBin
+*DefaultOutputBin: FaceUp
+*OutputBin FaceUp: ""
+*PageStackOrder FaceUp: Reverse
+*CloseUI: *OutputBin
+*DefaultResolution: 600dpi
+*OpenUI *cupsPrintQuality/Print Quality: PickOne
+*OrderDependency: 10 AnySetup *cupsPrintQuality
+*DefaultcupsPrintQuality: Normal
+*cupsPrintQuality Normal/Normal: "<</HWResolution[600 600]>>setpagedevice"
+*cupsPrintQuality High/High: "<</HWResolution[600 600]>>setpagedevice"
+*CloseUI: *cupsPrintQuality
