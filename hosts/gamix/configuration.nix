@@ -271,6 +271,13 @@
     neovim
     simple-scan # Scanning GUI for the Canon PIXMA MG8250 (via sane-pixma)
     keepassxc # KeePass (.kdbx) password manager
+    # Film negative scanning: scan strip, split frames, convert to positives.
+    (writers.writePython3Bin "scan-negatives"
+      {
+        libraries = with python3Packages; [ numpy tifffile scipy pillow ];
+        doCheck = false;
+      }
+      (builtins.readFile ./scan-negatives.py))
     (callPackage ./cewe-photo.nix { }) # CEWE.no photo books, Windows client via Wine
 
     # Gaming
