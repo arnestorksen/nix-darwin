@@ -123,7 +123,9 @@
       background = "#0d0f16";
       window-padding-x = 8;
       window-padding-y = 8;
-      scrollback-limit = 10000;
+      # In bytes, not lines (Ghostty default is 10 MB). 100 MB per surface,
+      # allocated lazily as scrollback fills.
+      scrollback-limit = 100000000;
       mouse-hide-while-typing = true;
       keybind = [
         "global:cmd+shift+y=toggle_quick_terminal"
