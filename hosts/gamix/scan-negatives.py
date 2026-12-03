@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import tifffile
 from PIL import Image
-from scipy.ndimage import gaussian_filter1d
+from scipy.ndimage import gaussian_filter, gaussian_filter1d
 
 DEFAULT_LIBRARY = Path("/mnt/data/arne/Pictures - not synced/Negativ scanning")
 
@@ -78,14 +78,6 @@ def scan_strip(device, dpi, frames, dest):
         die(f"scanimage failed (exit {rc})")
 
 
-def initial_run_end(mask):
-    """Index just after the leading run of True values (0 if none)."""
-    if not mask[0]:
-        return 0
-    idx = np.argmin(mask)
-    return len(mask) if mask.all() else int(idx)
-
-
 def split_and_convert(raw, dpi, flip):
     mm = dpi / 25.4
     a = np.rot90(raw, k=-1)                    # scanner axis -> film runs left to right
@@ -95,33 +87,47 @@ def split_and_convert(raw, dpi, flip):
     step = 4
     gs = a[::step, ::step, 1].astype(np.float32) / 65535
 
-    # Film window rows (lamp lit).
+    # Rough window rows: only used to get a brightness profile along the strip.
     rp = np.percentile(gs, 70, axis=1)
     rows = np.where(rp > LIT_LEVEL)[0]
     if len(rows) == 0:
         die("no film window found in the scan (is a strip loaded?)")
-    y0, y1 = rows.min() * step, (rows.max() + 1) * step
-    inner = gs[(y0 // step + int(150 / 2400 * dpi) // step):(y1 // step - int(150 / 2400 * dpi) // step)]
-    cp = inner.mean(axis=0)
+    trim = int(150 / 2400 * dpi) // step
+    cp = gs[rows.min() + trim:rows.max() + 1 - trim].mean(axis=0)
+    sm = gaussian_filter1d(cp, 40 / step)
 
-    xs = initial_run_end(cp > CLEAR_LEVEL) * step
-    film = np.where((cp > LIT_LEVEL) & (cp <= CLEAR_LEVEL))[0]
-    film = film[film * step >= xs]
-    if len(film) == 0:
+    # The film is the longest stretch that is neither bare lamp light (bright)
+    # nor unlit. It can sit anywhere along the scan, with or without a leader.
+    is_film = (sm > LIT_LEVEL) & (sm <= CLEAR_LEVEL)
+    runs, start = [], None
+    for i, v in enumerate(np.append(is_film, False)):
+        if v and start is None:
+            start = i
+        elif not v and start is not None:
+            runs.append((start, i))
+            start = None
+    if not runs:
         die("no film found in the scan (is a strip loaded?)")
-    xe = (film.max() + 1) * step
+    s0, e0 = max(runs, key=lambda r: r[1] - r[0])
+    if (e0 - s0) * step < 15 * mm:
+        die("no film strip found in the scan (is a strip loaded?)")
+    xs, xe = s0 * step, e0 * step
+
+    # Exact window rows, measured on the film itself.
+    mid = (e0 - s0) // 10
+    rp2 = np.median(gs[:, s0 + mid:e0 - mid], axis=1)
+    rows = np.where(rp2 > LIT_LEVEL)[0]
+    y0, y1 = rows.min() * step, (rows.max() + 1) * step
 
     pitch = PITCH_MM * mm
     n = max(1, int(round((xe - xs) / pitch)))
     pitch = (xe - xs) / n
-    sm = gaussian_filter1d(cp, 40 / step)
     win = int(3.7 * mm)
     gaps = []
     for k in range(1, n):
         c0 = int(xs + k * pitch)
         lo, hi = max(0, c0 - win), min(w, c0 + win)
         gaps.append(lo + step * int(np.argmax(sm[lo // step:hi // step])))
-    edges = [xs] + gaps + [xe]
 
     # Colour of the unexposed film base (orange mask) from the frame gaps.
     ya, yb = y0 + int(200 / 2400 * dpi), y1 - int(200 / 2400 * dpi)
@@ -151,6 +157,9 @@ def split_and_convert(raw, dpi, flip):
         if l < 0 or r > w:
             print(f"  slot {i + 1}: cut off by the scan edge, skipped")
             continue
+        if l < xs - 0.5 * mm or r > xe + 0.5 * mm:
+            print(f"  WARNING: frame {i + 1} reaches the edge of the lit film area; "
+                  "its edge may be cut off (load the strip nearer the start of the guide)")
         f = a[y0 + vert_m:y1 - vert_m, l:r].astype(np.float32) / 65535
         if f[..., 1].mean() > CLEAR_LEVEL:
             print(f"  slot {i + 1}: empty, skipped")
@@ -161,6 +170,13 @@ def split_and_convert(raw, dpi, flip):
             out[..., ch] = np.interp(d[..., ch], tone[ch][0], tone[ch][1])
         frames.append(out)
     return frames
+
+
+def sharpen_frame(img, amount, dpi):
+    """Unsharp mask. Radius is 1.5 px at 2400 dpi and scales with resolution."""
+    sigma = 1.5 * dpi / 2400
+    blur = gaussian_filter(img, sigma=(sigma, sigma, 0))
+    return np.clip(img + amount * (img - blur), 0, 1)
 
 
 def resize_frame(img, factor):
@@ -202,6 +218,7 @@ examples:
   scan-negatives --roll 90        next strip of cartridge 90: adds frames to
                                   that folder, continuing the IMG_ numbering
   scan-negatives --hires          one strip at 4800 dpi, saved at 3200 dpi
+  scan-negatives --sharpen        add mild sharpening (amount 0.4) to the frames
   scan-negatives --library ~/test --dry-run
                                   try it out without touching the real library
 
@@ -220,6 +237,11 @@ loading the strip:
     ap.add_argument("--name", help='suffix for a NEW roll folder, e.g. "1992"')
     ap.add_argument("--frames", type=int, default=6, help="frame slots in the strip (default 6)")
     ap.add_argument("--hires", action="store_true", help="scan at 4800 dpi, save at 3200 dpi (slow, ~9 min/frame)")
+    ap.add_argument("--sharpen", type=float, nargs="?", const=0.4, default=0, metavar="AMOUNT",
+                    help="apply an unsharp mask to the saved frames (opt-in; default amount 0.4 "
+                         "if given without a value). 0.4 makes the fine detail about as crisp as "
+                         "the old Canon Windows scans; 1.0 and up looks crunchy. Leave it off for "
+                         "an unsharpened master")
     ap.add_argument("--flip", action="store_true", help="mirror frames (if a strip was loaded the other way)")
     ap.add_argument("--device", help="SANE device (default: auto-detect Canon)")
     ap.add_argument("--library", type=Path, default=DEFAULT_LIBRARY, metavar="DIR",
@@ -261,6 +283,8 @@ loading the strip:
     if args.hires or dpi == 4800:
         frames = [resize_frame(f, 3200 / 4800) for f in frames]
         out_dpi = 3200
+    if args.sharpen:
+        frames = [sharpen_frame(f, args.sharpen, out_dpi) for f in frames]
 
     folder, roll, new = pick_roll(args.library, args.roll, args.name)
     idx = 1 if new else next_index(folder)
