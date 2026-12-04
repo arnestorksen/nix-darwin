@@ -1,9 +1,7 @@
 # Epic's official Linux launcher, repackaged from their .deb.
 #
-# NOTE: the download URL is unversioned and always serves the latest build, so
-# the hash below breaks whenever Epic publishes a new one. To update: run
-#   nix-prefetch-url --type sha256 <url> | xargs nix hash convert --hash-algo sha256 --to sri
-# and bump `version` to match the .deb's control file.
+# NOTE: the download URL is unversioned, so hash/version are refreshed by
+# update-epic.sh, which nix-rebuild runs before every build.
 { lib
 , stdenv
 , fetchurl
@@ -24,11 +22,11 @@
 
 stdenv.mkDerivation {
   pname = "epic-games-launcher";
-  version = "0.120.0";
+  version = "0.128.0";
 
   src = fetchurl {
     url = "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.deb";
-    hash = "sha256-nVqN4Fj0eqxFgcBmGHnM1LaL1UlDqpTo4J24u2Qd8Qk=";
+    hash = "sha256-l2HHRvksXQtsYsvFfYcQiCfBH9y2fxbuN+SI/YAsE9E=";
   };
 
   nativeBuildInputs = [ dpkg autoPatchelfHook wrapGAppsHook3 ];

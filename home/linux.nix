@@ -69,6 +69,8 @@
     # in common.nix, so pass the GitHub token explicitly.
     nix-rebuild() {
       local flake=''${1:-~/nixos-config}
+      # Epic's .deb URL is unversioned; refresh its hash before every build.
+      [[ $(hostname -s) == gamix ]] && "$flake/hosts/gamix/update-epic.sh"
       _with_nix_github_token nixos-rebuild switch --sudo --flake "$flake#$(hostname -s)"
     }
 
