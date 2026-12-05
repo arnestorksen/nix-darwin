@@ -22,11 +22,11 @@
 
 stdenv.mkDerivation {
   pname = "epic-games-launcher";
-  version = "0.128.0";
+  version = "0.129.0";
 
   src = fetchurl {
     url = "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.deb";
-    hash = "sha256-l2HHRvksXQtsYsvFfYcQiCfBH9y2fxbuN+SI/YAsE9E=";
+    hash = "sha256-D5FkMIiRNiqvo3/W8OG5pxYjzop4G8yHWlGiTIJ0Ryk=";
   };
 
   nativeBuildInputs = [ dpkg autoPatchelfHook wrapGAppsHook3 ];
