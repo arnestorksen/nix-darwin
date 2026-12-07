@@ -3,6 +3,10 @@
 {
   imports = [ ../../homebrew.nix ];
 
+  # Work-Mac-only Homebrew casks (merged with the shared list in homebrew.nix).
+  # Rex terminal (libghostty-based, not in nixpkgs).
+  homebrew.casks = [ "rex-app" ];
+
   # System packages kept minimal - user packages go in home-manager
   environment.systemPackages = [ ];
 
