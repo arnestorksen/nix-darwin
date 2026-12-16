@@ -60,6 +60,10 @@ in
     # mixos: isolated NixOS guest for agent work (see the mixos variables
     # below, and ~/code/mixos/README.md)
     mixos
+
+    # Cursor, for `mixos cursor` (VS Code is programs.vscode below). Its
+    # Remote-SSH extension is Cursor's own; install it from Cursor itself.
+    code-cursor
   ];
 
   # VS Code, for `mixos code`: Remote-SSH attaches it to the mixos guest as
