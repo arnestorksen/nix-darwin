@@ -62,6 +62,14 @@ in
     mixos
   ];
 
+  # VS Code, for `mixos code`: Remote-SSH attaches it to the mixos guest as
+  # lima-mixos, which ~/.ssh/config must Include from ~/.lima/*/ssh.config.
+  # More extensions can still be installed from VS Code itself.
+  programs.vscode = {
+    enable = true;
+    profiles.default.extensions = [ pkgs.vscode-extensions.ms-vscode-remote.remote-ssh ];
+  };
+
   # Work identity + SSH commit signing via 1Password. ./darwin.nix leaves
   # programs.git.settings.user unset, so this is the default identity on this
   # machine; the includes below carve out personal repos.
