@@ -20,6 +20,20 @@
 
   outputs =
     { nixpkgs, mixos, home-manager, ... }:
+    let
+      inherit (nixpkgs) lib;
+      # Every .nix file in ./modules, where `mixos add` copies modules from
+      # mixos's catalog. Delete a file to drop it.
+      added = lib.optionals (builtins.pathExists ./modules) (
+        map (name: ./modules + "/${name}") (
+          lib.attrNames (
+            lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".nix" name) (
+              builtins.readDir ./modules
+            )
+          )
+        )
+      );
+    in
     {
       nixosConfigurations.mixos = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
@@ -27,7 +41,7 @@
           mixos.nixosModules.default
           home-manager.nixosModules.home-manager
           ./guest.nix
-        ];
+        ] ++ added;
       };
     };
 }
