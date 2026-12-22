@@ -1,8 +1,7 @@
 # The VM's "hardware": a UTM virtual machine on the QEMU backend (aarch64,
-# UEFI, virtio disk, network and GPU). Written by hand instead of generated,
-# since README.md's install steps partition the disk with these labels; what
-# `nixos-generate-config` writes for the same VM is equivalent and can
-# replace this file.
+# UEFI, virtio disk, network and GPU). Written by hand instead of generated:
+# the disk comes from the privatevm-image package in flake.nix, and these are
+# the labels nixpkgs' disk-image builder gives it.
 { lib, modulesPath, ... }:
 
 {
@@ -13,10 +12,15 @@
   fileSystems."/" = {
     device = "/dev/disk/by-label/nixos";
     fsType = "ext4";
+    # The image's root is only as big as the bootstrap system, on a 100 GB
+    # disk (privatevm-image in flake.nix); the first boot grows the partition
+    # and filesystem into the rest.
+    autoResize = true;
   };
+  boot.growPartition = true;
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-label/boot";
+    device = "/dev/disk/by-label/ESP";
     fsType = "vfat";
     options = [ "fmask=0077" "dmask=0077" ];
   };

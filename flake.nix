@@ -55,5 +55,38 @@
         (homeManager { user = ./home/linux.nix; })
       ];
     };
+
+    # The bootable disk hosts/privatevm/create-vm.sh creates privatevm from:
+    # the small bootstrap system (hosts/privatevm/bootstrap.nix), which then
+    # builds the desktop above in the VM itself. Built for aarch64-linux, so
+    # on the Mac it goes to the Linux builder.
+    packages.aarch64-linux.privatevm-image =
+      let
+        inherit (nixpkgs.lib.nixosSystem {
+          system = "aarch64-linux";
+          modules = [ ./hosts/privatevm/bootstrap.nix ];
+        }) config pkgs;
+        image = import "${nixpkgs}/nixos/lib/make-disk-image.nix" {
+          inherit config pkgs;
+          inherit (pkgs) lib;
+          name = "privatevm-image";
+          baseName = "privatevm";
+          format = "qcow2-compressed";
+          partitionTableType = "efi"; # labels: ESP and nixos
+          bootSize = "1G"; # room for systemd-boot's 10 generations
+          additionalSpace = "2G";
+          copyChannel = false; # flakes only
+          memSize = 4096;
+        };
+      in
+      # Only as big as the bootstrap system. The disk the VM gets is 100 GB
+      # (sparse: only what's written takes space); privatevm grows its root
+      # into it on first boot.
+      pkgs.runCommand "privatevm-qcow2" { nativeBuildInputs = [ pkgs.qemu-utils ]; } ''
+        mkdir $out
+        cp ${image}/privatevm.qcow2 $out/privatevm.qcow2
+        chmod u+w $out/privatevm.qcow2
+        qemu-img resize $out/privatevm.qcow2 100G
+      '';
   };
 }
