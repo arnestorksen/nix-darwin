@@ -124,7 +124,8 @@ Proton Mail desktop) are left out.
 
 ### Create it
 
-On the Mac, from this repo's checkout (after `nix-rebuild` has installed UTM):
+On the Mac, from this repo's checkout (after `nix-rebuild` has installed UTM,
+and with mixos running):
 
 ```
 hosts/privatevm/create-vm.sh
@@ -134,8 +135,12 @@ It asks for `arne`'s password (hashed on the Mac; only the hash goes into the
 VM), then:
 
 1. builds a small bootstrap disk image (`packages.aarch64-linux.privatevm-image`
-   in `flake.nix`, from `hosts/privatevm/bootstrap.nix`) on the Mac's Linux
-   builder. No installer: the image is an installed, minimal NixOS.
+   in `flake.nix`, from `hosts/privatevm/bootstrap.nix`) in mixos, sending the
+   checkout in over `limactl shell`. No installer: the image is an installed,
+   minimal NixOS. Not on the Mac's own Linux builder: its store is on the
+   Mac's case-insensitive filesystem, and the initrd build fails there.
+   `PRIVATEVM_BUILDER` names another Lima VM to build in; `--image` skips the
+   build.
 2. creates the VM in UTM around it: QEMU backend, 4 CPUs, 8 GiB
    (`PRIVATEVM_CPUS`, `PRIVATEVM_MEMORY` to change), a 100 GB disk that only
    takes the space actually used, display `virtio-gpu-gl-pci` in Retina mode,
@@ -149,19 +154,7 @@ VM), then:
    retries it.
 
 The desktop isn't built into the image because nixpkgs' image builder needs
-about twice the system's size in scratch space (~45 GB), which neither the
-Linux builder nor mixos has to spare. To build the bootstrap image in mixos
-instead of on the Linux builder:
-
-```
-# in mixos, in its copy of this repo
-nix build .#packages.aarch64-linux.privatevm-image
-readlink -f result/privatevm.qcow2        # the path to copy out
-
-# on the Mac
-limactl copy mixos:<that path> ~/Downloads/privatevm.qcow2
-hosts/privatevm/create-vm.sh --image ~/Downloads/privatevm.qcow2
-```
+about twice the system's size in scratch space (~45 GB).
 
 To start over, delete the VM in UTM and run the script again.
 

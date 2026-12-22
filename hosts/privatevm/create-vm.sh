@@ -3,8 +3,11 @@
 #
 #   1. asks for arne's password and hashes it here (the hash goes into the VM,
 #      the password nowhere)
-#   2. builds the small bootstrap disk image (privatevm-image in flake.nix) on
-#      the Linux builder, unless --image gives one built elsewhere
+#   2. builds the small bootstrap disk image (privatevm-image in flake.nix) in
+#      the mixos VM, unless --image gives one built elsewhere. Not on the
+#      Mac's own Linux builder: its store is on the Mac's case-insensitive
+#      filesystem, where the initrd build fails on names differing only in
+#      case. A Lima VM has a real Linux filesystem
 #   3. creates the VM in UTM around it: QEMU backend, GPU-accelerated display
 #      in Retina mode, no shared folders
 #   4. starts it and, through the QEMU guest agent, pushes in the password
@@ -14,12 +17,14 @@
 #
 # Usage, from anywhere in this repo's checkout on the Mac:
 #   hosts/privatevm/create-vm.sh [--image path/to/privatevm.qcow2]
-# Environment: PRIVATEVM_CPUS (default 4), PRIVATEVM_MEMORY in MiB (8192).
+# Environment: PRIVATEVM_CPUS (default 4), PRIVATEVM_MEMORY in MiB (8192),
+# PRIVATEVM_BUILDER: the Lima VM to build the image in (default mixos).
 set -euo pipefail
 
 name=privatevm
 cpus=${PRIVATEVM_CPUS:-4}
 memory=${PRIVATEVM_MEMORY:-8192}
+builder=${PRIVATEVM_BUILDER:-mixos}
 utmctl=/Applications/UTM.app/Contents/MacOS/utmctl
 repo=$(cd "$(dirname "$0")/../.." && pwd)
 setup=/var/lib/privatevm-setup
@@ -40,6 +45,11 @@ done
 [[ -x $utmctl ]] || die "UTM is not installed ($utmctl); nix-rebuild installs it"
 command -v nix >/dev/null || die "nix not found"
 [[ -z $image || -f $image ]] || die "no such image: $image"
+if [[ -z $image ]]; then
+  command -v limactl >/dev/null || die "limactl not found (Lima builds the image)"
+  [[ $(limactl list "$builder" --format '{{.Status}}' 2>/dev/null) == Running ]] ||
+    die "the Lima VM '$builder' that builds the image isn't running: start it, or pass --image"
+fi
 if "$utmctl" status "$name" >/dev/null 2>&1; then
   die "UTM already has a VM named $name. Delete it in UTM first to recreate it."
 fi
@@ -54,17 +64,30 @@ hash=$(printf '%s' "$pw" |
 unset pw pw2
 [[ $hash == '$'* ]] || die "hashing the password failed"
 
-if [[ -z $image ]]; then
-  step "Building the bootstrap disk image (on the Linux builder)"
-  out=$(nix build --no-link --print-out-paths "$repo#packages.aarch64-linux.privatevm-image")
-  image=$out/privatevm.qcow2
-fi
-
-# UTM imports the disk into the VM's bundle; give it a writable copy, not the
-# read-only store path.
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-cp "$image" "$tmp/$name.qcow2"
+
+if [[ -n $image ]]; then
+  cp "$image" "$tmp/$name.qcow2"
+else
+  step "Building the bootstrap disk image in $builder"
+  # The checkout goes in over stdin (the VM mounts nothing from the Mac) and
+  # is built as a path: flake, so uncommitted changes count. The out-link
+  # keeps the image from garbage collection there, for the next run.
+  # shellcheck disable=SC2016 # the $s expand in the VM, not here
+  out=$(COPYFILE_DISABLE=1 tar -C "$repo" --exclude ./.git --exclude './result*' -czf - . |
+    limactl shell --workdir / "$builder" -- bash -c '
+      set -euo pipefail
+      src=$(mktemp -d)
+      tar -xzf - -C "$src"
+      nix build --print-out-paths --out-link "$HOME/.cache/privatevm-image" \
+        "path:$src#packages.aarch64-linux.privatevm-image"
+      rm -rf "$src"
+    ')
+  limactl copy "$builder:$out/privatevm.qcow2" "$tmp/$name.qcow2"
+fi
+# UTM imports the disk into the VM's bundle; give it a writable copy, not the
+# read-only store path.
 chmod 644 "$tmp/$name.qcow2"
 
 step "Creating the VM in UTM"
