@@ -21,16 +21,9 @@
       url = "github:zackb/tether";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # privatevm only: services.lima, which reads Lima's userdata at boot,
-    # creates the account and runs lima-guestagent.
-    nixos-lima = {
-      url = "github:nixos-lima/nixos-lima";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, nixpkgs, home-manager, plasma-manager, sidra, tether, nixos-lima, ... }:
+  outputs = { self, nixpkgs, home-manager, plasma-manager, sidra, tether, ... }:
   let
     # home-manager for a host: the shared settings plus the user's own module.
     homeManager = { user, extraSpecialArgs ? { } }: {
@@ -54,12 +47,11 @@
       ];
     };
 
-    # A private desktop in a Lima VM on the work Mac: hosts/privatevm/lima.yaml.
+    # A private desktop in a UTM VM on the work Mac (README.md, privatevm).
     nixosConfigurations.privatevm = nixpkgs.lib.nixosSystem {
       system = "aarch64-linux";
       modules = [
         ./hosts/privatevm/configuration.nix
-        nixos-lima.nixosModules.lima
         (homeManager { user = ./home/linux.nix; })
       ];
     };

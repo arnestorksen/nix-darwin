@@ -5,7 +5,9 @@
 
   # Work-Mac-only Homebrew casks (merged with the shared list in homebrew.nix).
   # Rex terminal (libghostty-based, not in nixpkgs).
-  homebrew.casks = [ "rex-app" ];
+  # UTM runs privatevm, the private NixOS desktop (hosts/privatevm in the
+  # NixOS flake, one level up).
+  homebrew.casks = [ "rex-app" "utm" ];
 
   # System packages kept minimal - user packages go in home-manager
   environment.systemPackages = [ ];
