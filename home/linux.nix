@@ -1,4 +1,6 @@
-{ pkgs, sidraPkg, ... }:
+# home-manager settings for the personal NixOS desktops: gamix and privatevm.
+# Machine-specific additions are in home/<host>.nix, which imports this.
+{ lib, pkgs, ... }:
 
 {
   imports = [ ./common.nix ];
@@ -13,16 +15,20 @@
     wl-clipboard # wl-copy / wl-paste, Wayland clipboard
     claude-code
     rclone # iCloud Drive download via the iclouddrive backend
+    proton-pass-cli # Proton Pass CLI
+    signal-desktop # Signal messenger desktop app
+    # Office suite, opens RTF. The KDE-integrated build where cache.nixos.org
+    # has it; on aarch64 it would compile from source for hours, so plain.
+    (if stdenv.hostPlatform.isx86_64 then libreoffice-qt else libreoffice)
+  ]
+  # x86_64-only in nixpkgs, so not on privatevm (aarch64).
+  ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
     jotta-cli # Jottacloud CLI + jottad daemon
     proton-pass # Proton Pass desktop app
-    proton-pass-cli # Proton Pass CLI
-    libreoffice-qt # office suite with KDE integration, opens RTF
-    signal-desktop # Signal messenger desktop app
-    sidraPkg # Apple Music desktop client, from the sidra flake input (not in nixpkgs)
   ];
 
   # Jottacloud daemon, which jotta-cli talks to. Log in once with `jotta-cli login`.
-  systemd.user.services.jottad = {
+  systemd.user.services.jottad = lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 {
     Unit.Description = "Jottacloud daemon";
     Service = {
       ExecStart = "${pkgs.jotta-cli}/bin/jottad";
@@ -99,22 +105,8 @@
   # restores the old X11-style compose behavior.
   home.sessionVariables.GTK_IM_MODULE = "simple";
 
-  # Override the shared (Mac-tuned, Retina) font size for this screen.
-  programs.ghostty.settings.font-size = 16;
-
   # macOS-style `caffeinate`: blocks sleep/idle-suspend for as long as it
   # runs. Ctrl-C (or close the terminal) to let normal sleep resume.
   programs.zsh.shellAliases.caffeinate =
     "systemd-inhibit --what=sleep:idle --why=caffeinate --mode=block sleep infinity";
-
-  # Autostart CoreCtrl (GPU fan curve control) minimized to the system tray,
-  # so the fan curve set there keeps applying without opening it manually.
-  xdg.configFile."autostart/corectrl.desktop".text = ''
-    [Desktop Entry]
-    Type=Application
-    Name=CoreCtrl
-    Exec=${pkgs.corectrl}/bin/corectrl --minimize-systray
-    Icon=corectrl
-    X-GNOME-Autostart-enabled=true
-  '';
 }

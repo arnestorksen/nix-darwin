@@ -52,8 +52,8 @@
         # starship, fzf, direnv, and neovim with its LSP/treesitter/telescope
         # setup.
         #
-        # Deliberately NOT home/linux.nix, which is specific to the gamix
-        # desktop -- KDE, CoreCtrl fan curves, pinentry-qt, and an
+        # Deliberately NOT home/linux.nix, the personal desktop (gamix,
+        # privatevm) -- KDE, pinentry-qt, the personal git identity, and an
         # SSH_AUTH_SOCK pointing at the 1Password agent, which the sandbox
         # must not have.
         ../home/common.nix
